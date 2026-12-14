@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_activations: {
+        Row: {
+          expires_at: string
+          token: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string
+          token?: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          token?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       attendance: {
         Row: {
           created_at: string

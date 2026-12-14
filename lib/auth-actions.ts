@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { SchoolClass } from "@/lib/data";
-import { sendAccountActivatedEmail } from "@/lib/email";
+import { sendActivationEmail } from "@/lib/email";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const classByLabel: Record<string, SchoolClass> = {
   "Toddlers (3–5)": "Toddlers",
@@ -25,6 +26,9 @@ export async function signInAction(
     email,
     password,
   });
+  if (error?.message.toLowerCase().includes("email not confirmed")) {
+    return { error: "Activate your account from the email we sent, then sign in." };
+  }
   if (error || !data.user) return { error: "Incorrect email or password." };
 
   const [parent, teacher] = await Promise.all([
@@ -53,12 +57,63 @@ export async function signUpAction(
   if (!email.includes("@")) return { error: "Enter a valid email address." };
   if (password.length < 6) return { error: "Use at least 6 characters for the password." };
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
-  if (error) return { error: error.message };
-  if (!data.user) return { error: "Could not create the account. Please try again." };
-  if (!data.session) {
-    return { error: "Check your email to confirm the account, then sign in." };
+  const admin = createAdminClient();
+  const { data: created, error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: false,
+    user_metadata: { name, role, class: className },
+  });
+  if (error || !created.user) {
+    const duplicate = error?.message.toLowerCase().includes("already");
+    return {
+      error: duplicate
+        ? "That email is already registered. Sign in or use another email."
+        : "Could not create the account. Please try again.",
+    };
+  }
+
+  const userId = created.user.id;
+
+  if (role === "parent") {
+    const { error: profileError } = await admin
+      .from("parents")
+      .insert({ name, user_id: userId });
+    if (profileError) {
+      console.error("[signup] parent profile", profileError);
+      await admin.auth.admin.deleteUser(userId);
+      return { error: "Could not save the parent profile. Please try again." };
+    }
+  } else {
+    const { data: last } = await admin
+      .from("teachers")
+      .select("sort")
+      .order("sort", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    const { error: profileError } = await admin.from("teachers").insert({
+      name,
+      user_id: userId,
+      class: className,
+      sort: (last?.sort ?? 0) + 1,
+    });
+    if (profileError) {
+      console.error("[signup] teacher profile", profileError);
+      await admin.auth.admin.deleteUser(userId);
+      return { error: "Could not save the teacher profile. Please try again." };
+    }
+  }
+
+  const { data: activation, error: tokenError } = await admin
+    .from("account_activations")
+    .insert({ user_id: userId })
+    .select("token")
+    .single();
+  if (tokenError || !activation) {
+    console.error("[signup] activation token", tokenError);
+    await admin.auth.admin.deleteUser(userId);
+    return { error: "Could not create the activation link. Please try again." };
   }
 
   const headerStore = await headers();
@@ -66,49 +121,18 @@ export async function signUpAction(
     headerStore.get("host") ?? "localhost:3000"
   }`;
 
-  if (role === "parent") {
-    const { error: profileError } = await supabase
-      .from("parents")
-      .insert({ name, user_id: data.user.id });
-    if (profileError) {
-      console.error("[signup] parent profile", profileError);
-      await supabase.auth.signOut();
-      return { error: "Could not save the parent profile. Please try again." };
-    }
-    await sendAccountActivatedEmail({
-      to: email,
-      name,
-      role: "parent",
-      appUrl,
-    });
-    redirect("/parent");
-  }
-
-  const { data: last } = await supabase
-    .from("teachers")
-    .select("sort")
-    .order("sort", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const { error: profileError } = await supabase.from("teachers").insert({
-    name,
-    user_id: data.user.id,
-    class: className,
-    sort: (last?.sort ?? 0) + 1,
-  });
-  if (profileError) {
-    console.error("[signup] teacher profile", profileError);
-    await supabase.auth.signOut();
-    return { error: "Could not save the teacher profile. Please try again." };
-  }
-  await sendAccountActivatedEmail({
+  const mail = await sendActivationEmail({
     to: email,
     name,
-    role: "teacher",
-    appUrl,
+    role,
+    url: `${appUrl}/activate/${activation.token}`,
   });
-  redirect("/dashboard");
+  if (mail.error) {
+    await admin.auth.admin.deleteUser(userId);
+    return { error: "Could not send the activation email. Please try again." };
+  }
+
+  redirect(`/sign-up/check-email?email=${encodeURIComponent(email)}`);
 }
 
 export async function signOutAction() {

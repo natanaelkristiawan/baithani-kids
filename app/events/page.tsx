@@ -10,13 +10,17 @@ export default async function EventsPage() {
   const allEvents = await getEvents();
   const featuredEvent = allEvents.find((event) => event.isFeatured) ?? allEvents[0];
   const events = allEvents.filter((event) => event.id !== featuredEvent.id);
+  const currentMonth = new Date().toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
   return (
     <Screen>
       <main className="flex flex-1 flex-col gap-5 px-5 pt-6 pb-28">
         <header className="flex items-center justify-between gap-3">
           <h1 className="text-headline-lg text-deep-indigo">Events</h1>
           <Badge className="shrink-0 rounded-full bg-soft-lavender px-3 py-1 text-label-sm text-deep-indigo tabular-nums">
-            Dec 2026
+            {currentMonth}
           </Badge>
         </header>
 
