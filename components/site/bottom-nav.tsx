@@ -28,9 +28,9 @@ const navs: Record<Variant, Item[]> = {
   ],
   parent: [
     { key: "home", label: "Home", icon: Home, href: "/parent" },
-    { key: "attendance", label: "Attendance", icon: ClipboardCheck, href: "/parent" },
+    { key: "attendance", label: "Attendance", icon: ClipboardCheck, href: "/parent/attendance" },
     { key: "materi", label: "Materi", icon: BookOpen, href: "/materi" },
-    { key: "profile", label: "Profile", icon: User },
+    { key: "profile", label: "Profile", icon: User, href: "/parent/profile" },
   ],
   guest: [
     { key: "home", label: "Home", icon: Home, href: "/" },

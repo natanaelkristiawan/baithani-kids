@@ -439,3 +439,79 @@ export async function registerChild(
   }
   return null;
 }
+
+export type ParentAttendance = {
+  kid: Kid;
+  rows: { label: string; status: "present" | "absent" }[];
+};
+
+export async function getParentAttendance(
+  parentId: string,
+): Promise<ParentAttendance[]> {
+  const supabase = await createClient();
+  const { data: links, error: linksError } = await supabase
+    .from("parent_links")
+    .select("kid_id")
+    .eq("parent_id", parentId);
+  if (linksError) {
+    return fallback(
+      "getParentAttendance",
+      linksError.message,
+      parentKidIds.map((id) => ({
+        kid: fallbackKids.find((kid) => kid.id === id)!,
+        rows: parentReport.sundays.map((label) => ({
+          label,
+          status: "present" as const,
+        })),
+      })),
+    );
+  }
+
+  const kidIds = (links ?? []).map((link) => link.kid_id);
+  if (kidIds.length === 0) return [];
+
+  const [{ data: kidRows, error: kidsError }, { data: attendance }] =
+    await Promise.all([
+      supabase
+        .from("kids")
+        .select("id, name, age, class, avatar_url, sort, in_attendance, parents!kids_parent_id_fkey(name)")
+        .in("id", kidIds)
+        .order("name"),
+      supabase
+        .from("attendance")
+        .select("kid_id, service_date, status")
+        .in("kid_id", kidIds)
+        .order("service_date", { ascending: false }),
+    ]);
+
+  if (kidsError) {
+    return fallback(
+      "getParentAttendance kids",
+      kidsError.message,
+      parentKidIds.map((id) => ({
+        kid: fallbackKids.find((kid) => kid.id === id)!,
+        rows: parentReport.sundays.map((label) => ({
+          label,
+          status: "present" as const,
+        })),
+      })),
+    );
+  }
+
+  const rows = (attendance ?? []) as {
+    kid_id: string;
+    service_date: string;
+    status: "present" | "absent";
+  }[];
+
+  return (kidRows as unknown as KidRow[]).map((row) => ({
+    kid: mapKid(row),
+    rows: rows
+      .filter((entry) => entry.kid_id === row.id)
+      .slice(0, 8)
+      .map((entry) => ({
+        label: shortDate(entry.service_date),
+        status: entry.status,
+      })),
+  }));
+}

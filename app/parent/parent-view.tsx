@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Bell, Check, ChevronRight, Hand, LogOut, Plus } from "lucide-react";
+import { Bell, Check, ChevronRight, Hand, Plus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,6 @@ import { LessonArt } from "@/components/site/lesson-art";
 import { Screen } from "@/components/site/screen";
 import type { KidWithReport } from "@/lib/db";
 import type { Lesson } from "@/lib/data";
-import { signOutAction } from "@/lib/auth-actions";
 import { cn } from "@/lib/utils";
 
 function initials(name: string) {
@@ -57,28 +56,15 @@ export function ParentView({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Notifications"
-              className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
-            >
-              <Bell className="size-[22px]" aria-hidden="true" />
-            </Button>
-            <form action={signOutAction}>
-              <Button
-                type="submit"
-                variant="ghost"
-                size="icon"
-                aria-label="Sign out"
-                className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
-              >
-                <LogOut className="size-[20px]" aria-hidden="true" />
-              </Button>
-            </form>
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Notifications"
+            className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
+          >
+            <Bell className="size-[22px]" aria-hidden="true" />
+          </Button>
         </header>
 
         <section aria-label="My Kids" className="flex flex-col gap-3">

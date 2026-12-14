@@ -4,7 +4,7 @@ Sunday-school management app (Next.js + shadcn/ui) for a church. Copy is English
 
 ## Layout
 
-- `app/` — Next.js App Router routes built from the mockups: `/` (public), `/sign-in`, `/sign-up`, `/dashboard`, `/attendance`, `/kids`, `/materi`, `/materi/new`, `/materi/[slug]`, `/teachers`, `/events`, `/parent`, `/register-child`.
+- `app/` — Next.js App Router routes built from the mockups: `/` (public), `/sign-in`, `/sign-up`, `/dashboard`, `/attendance`, `/kids`, `/materi`, `/materi/new`, `/materi/[slug]`, `/teachers`, `/events`, `/parent`, `/parent/attendance`, `/parent/profile`, `/register-child`.
 - `components/site/` — shared shell, bottom nav, filter pills, lesson art. `components/ui/` — shadcn/ui, owned code.
 - `lib/data.ts` — the mock data shown on every screen (kids, lessons, teachers, events). Swap for Supabase queries, keep the shapes.
 - `public/avatars/` — local avatar SVGs. No remote image hosts; keep assets local.
