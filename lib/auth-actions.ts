@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { SchoolClass } from "@/lib/data";
+import { sendAccountActivatedEmail } from "@/lib/email";
 
 const classByLabel: Record<string, SchoolClass> = {
   "Toddlers (3–5)": "Toddlers",
@@ -59,6 +61,11 @@ export async function signUpAction(
     return { error: "Check your email to confirm the account, then sign in." };
   }
 
+  const headerStore = await headers();
+  const appUrl = `${headerStore.get("x-forwarded-proto") ?? "http"}://${
+    headerStore.get("host") ?? "localhost:3000"
+  }`;
+
   if (role === "parent") {
     const { error: profileError } = await supabase
       .from("parents")
@@ -68,6 +75,12 @@ export async function signUpAction(
       await supabase.auth.signOut();
       return { error: "Could not save the parent profile. Please try again." };
     }
+    await sendAccountActivatedEmail({
+      to: email,
+      name,
+      role: "parent",
+      appUrl,
+    });
     redirect("/parent");
   }
 
@@ -89,6 +102,12 @@ export async function signUpAction(
     await supabase.auth.signOut();
     return { error: "Could not save the teacher profile. Please try again." };
   }
+  await sendAccountActivatedEmail({
+    to: email,
+    name,
+    role: "teacher",
+    appUrl,
+  });
   redirect("/dashboard");
 }
 

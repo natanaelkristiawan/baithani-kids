@@ -4,7 +4,7 @@ Sunday-school management app (Next.js + shadcn/ui) for a church. Copy is English
 
 ## Layout
 
-- `app/` — Next.js App Router routes built from the mockups: `/` (public), `/sign-in`, `/sign-up`, `/dashboard`, `/attendance`, `/kids`, `/materi`, `/materi/[slug]`, `/teachers`, `/events`, `/parent`, `/register-child`.
+- `app/` — Next.js App Router routes built from the mockups: `/` (public), `/sign-in`, `/sign-up`, `/dashboard`, `/attendance`, `/kids`, `/materi`, `/materi/new`, `/materi/[slug]`, `/teachers`, `/events`, `/parent`, `/register-child`.
 - `components/site/` — shared shell, bottom nav, filter pills, lesson art. `components/ui/` — shadcn/ui, owned code.
 - `lib/data.ts` — the mock data shown on every screen (kids, lessons, teachers, events). Swap for Supabase queries, keep the shapes.
 - `public/avatars/` — local avatar SVGs. No remote image hosts; keep assets local.
@@ -43,6 +43,7 @@ Next.js App Router + TypeScript + Tailwind + shadcn/ui + Supabase. Nothing else 
 Data lives in the hosted project (`pyjacuxihfvcocnurcuv`). `lib/data.ts` is only a read fallback when a query fails; fix the schema instead of relying on it.
 
 - Auth: Supabase email/password. `parents.user_id` and `teachers.user_id` point at `auth.users`; the role comes from which row exists.
+- Sign-up sends a Resend activation email (`lib/email.ts`). Key lives in `NEXT_PUBLIC_SMTP`; sender is `RESEND_FROM` (defaults to the Resend onboarding address). Never import `lib/email.ts` from a client component.
 - RLS enabled on every table and scoped by role: teachers read all kids/attendance, parents read their own kids, lessons/events stay public. Email confirmation is disabled for this demo project.
 - Schema and seed live in `supabase/migrations/` and are applied. Add new changes as new migration files, never edit an applied one.
 - Teachers and parents are separate roles in the same app — scope policies to the signed-in user and never use `using (true)` for user data.
