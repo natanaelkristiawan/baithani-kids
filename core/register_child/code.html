@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Child — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-28 flex flex-col gap-xl">
+
+      <!-- Contextual Header -->
+      <header class="flex items-center gap-md">
+        <!-- COMPONENT: button-icon -->
+        <a href="../parent-dashboard/ParentDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Parent Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <h1 class="font-headline text-headline-lg text-deep-indigo" data-design-text-token="headline-lg">
+          Register Your Child
+        </h1>
+      </header>
+
+      <!-- Centered Avatar Picker -->
+      <section aria-label="Child photo upload" class="flex flex-col items-center gap-sm">
+        <!-- COMPONENT: avatar-editable -->
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Upload child photo" class="relative w-24 h-24 rounded-full bg-soft-lavender ring-2 ring-light-outline flex items-center justify-center text-light-primary transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[42px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">child_care</span>
+          <span class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-light-primary text-light-on-primary ring-2 ring-light-surface flex items-center justify-center shadow-sm" aria-hidden="true">
+            <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+          </span>
+        </button>
+        <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">
+          Tap to add photo
+        </span>
+      </section>
+
+      <!-- Registration Form -->
+      <form id="register-child-form" class="flex flex-col gap-lg" action="../parent-dashboard/ParentDashboard.html" method="get">
+
+        <!-- Child's Full Name -->
+        <div class="flex flex-col gap-xs">
+          <label for="child-full-name" class="font-label text-label-lg text-deep-indigo" data-design-text-token="label-lg">
+            Child&#39;s Full Name
+          </label>
+          <input id="child-full-name" type="text" placeholder="Amara Putri" class="w-full rounded-xl bg-soft-lavender border-0 px-lg py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <!-- Nickname -->
+        <div class="flex flex-col gap-xs">
+          <label for="child-nickname" class="font-label text-label-lg text-deep-indigo" data-design-text-token="label-lg">
+            Nickname
+          </label>
+          <input id="child-nickname" type="text" placeholder="Amara" class="w-full rounded-xl bg-soft-lavender border-0 px-lg py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="flex flex-col gap-xs">
+          <label for="child-dob" class="font-label text-label-lg text-deep-indigo" data-design-text-token="label-lg">
+            Date of Birth
+          </label>
+          <div class="relative flex items-center">
+            <input id="child-dob" type="text" placeholder="DD / MM / YYYY" class="w-full rounded-xl bg-soft-lavender border-0 pl-lg pr-12 py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate tabular-nums focus:ring-2 focus:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-muted-slate absolute right-lg pointer-events-none" aria-hidden="true">calendar_today</span>
+          </div>
+        </div>
+
+        <!-- Class Selection -->
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-lg text-deep-indigo" data-design-text-token="label-lg">
+            Class Selection
+          </span>
+          <div class="flex flex-wrap items-center gap-sm" role="radiogroup" aria-label="Class Selection">
+            <button type="button" role="radio" aria-checked="true" class="class-chip rounded-full bg-pastel-purple text-deep-indigo border-2 border-light-primary px-lg py-sm font-label text-label-sm tabular-nums transition-colors duration-tap-feedback ease-tap-feedback">
+              <span data-design-text-token="label-sm">Toddlers (3–5)</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="class-chip rounded-full bg-pastel-mint text-deep-indigo border-2 border-transparent px-lg py-sm font-label text-label-sm tabular-nums transition-colors duration-tap-feedback ease-tap-feedback">
+              <span data-design-text-token="label-sm">Primary (6–8)</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="class-chip rounded-full bg-pastel-yellow text-deep-indigo border-2 border-transparent px-lg py-sm font-label text-label-sm tabular-nums transition-colors duration-tap-feedback ease-tap-feedback">
+              <span data-design-text-token="label-sm">Juniors (9–12)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Allergies or Special Notes -->
+        <div class="flex flex-col gap-xs">
+          <label for="child-notes" class="font-label text-label-lg text-deep-indigo" data-design-text-token="label-lg">
+            Allergies or Special Notes <span class="font-body text-body-sm text-muted-slate">(Optional)</span>
+          </label>
+          <textarea id="child-notes" rows="3" placeholder="e.g., Peanut allergy, shy with new people" class="w-full rounded-xl bg-soft-lavender border-0 px-lg py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate focus:ring-2 focus:ring-light-primary resize-none"></textarea>
+        </div>
+
+      </form>
+
+    </main>
+
+    <!-- Bottom Sticky CTA -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface border-t border-light-outline px-xl py-lg shadow-[0_-4px_16px_rgba(35,31,82,0.04)]">
+      <!-- COMPONENT: button-primary -->
+      <button form="register-child-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-2xl py-md font-label text-label-lg shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span data-design-text-token="label-lg">Save &amp; Register Child</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.class-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-checked', String(isSelected));
+            c.classList.toggle('border-light-primary', isSelected);
+            c.classList.toggle('border-transparent', !isSelected);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

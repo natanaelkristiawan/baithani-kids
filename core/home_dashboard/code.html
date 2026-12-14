@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-28 flex flex-col gap-xl">
+
+      <!-- Top Header Section -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: avatar-image -->
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Teacher Sarah avatar" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsSuTJLSeQLPX8lH9v1BlxnbSBHazxVur480ZkVHcaGAlnqMzHi7BseICDqT6yDIFRUpYkYIz3EGsvFIXgAxEUB8YEvkgafEF0CyVUauC4NCRaWqTLD6vlTeE1c50jw_YxaX0PtS_iCluEwaM1qfsOYDPDoJq-t_KDB2erBatqgeSEkgedTZSaHQ_saabxpfz2fLiula846uM8V3u7KHtbTop6QFkNw9VLDAq7vc0guDRcHLNnNCErPJE" alt="Kak Sarah" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-deep-indigo flex items-center gap-xs" data-design-text-token="headline-md">
+              <span>Hi, Kak Sarah!</span>
+              <span class="material-symbols-outlined text-[22px] text-vibrant-purple" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">waving_hand</span>
+            </h1>
+            <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">
+              Sunday, 14 Dec • Morning Service
+            </p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        </button>
+      </header>
+
+      <!-- Today's Attendance Summary Banner -->
+      <section aria-label="Today&#39;s Attendance Summary">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-soft-lavender p-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <p class="font-body text-body-md text-deep-indigo" data-design-text-token="body-md">
+              Today&#39;s Attendance: <span class="font-headline font-bold tabular-nums">24 / 30 Kids Present</span>
+            </p>
+            <span class="font-label text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">
+              80%
+            </span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-light-surface overflow-hidden" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="30" aria-label="24 of 30 kids present">
+            <div class="h-full w-4/5 rounded-full bg-vibrant-purple"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main 2x2 Pastel Menu Grid -->
+      <section aria-label="Quick Menu">
+        <div class="grid grid-cols-2 gap-md items-stretch">
+
+          <!-- Soft Purple Card: Attendance -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#attendance" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl bg-pastel-purple p-lg flex flex-col justify-between gap-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="w-11 h-11 rounded-md bg-light-surface/80 flex items-center justify-center text-deep-indigo">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex items-end justify-between gap-xs">
+              <div class="min-w-0">
+                <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Attendance</h2>
+                <p class="font-body text-body-sm text-deep-indigo" data-design-text-token="body-sm">Quick check-in</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface text-deep-indigo shrink-0 shadow-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Mint Green Card: Kids & Parents -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#kids" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl bg-pastel-mint p-lg flex flex-col justify-between gap-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="w-11 h-11 rounded-md bg-light-surface/80 flex items-center justify-center text-deep-indigo">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">diversity_3</span>
+            </div>
+            <div class="flex items-end justify-between gap-xs">
+              <div class="min-w-0">
+                <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Kids &amp; Parents</h2>
+                <p class="font-body text-body-sm text-deep-indigo" data-design-text-token="body-sm">Student directory</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface text-deep-indigo shrink-0 shadow-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Soft Coral/Pink Card: Materi -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#materi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl bg-pastel-coral p-lg flex flex-col justify-between gap-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="w-11 h-11 rounded-md bg-light-surface/80 flex items-center justify-center text-deep-indigo">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex items-end justify-between gap-xs">
+              <div class="min-w-0">
+                <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Materi</h2>
+                <p class="font-body text-body-sm text-deep-indigo" data-design-text-token="body-sm">Weekly lessons</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface text-deep-indigo shrink-0 shadow-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Warm Yellow Card: Teachers -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#teachers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl bg-pastel-yellow p-lg flex flex-col justify-between gap-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="w-11 h-11 rounded-md bg-light-surface/80 flex items-center justify-center text-deep-indigo">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">groups</span>
+            </div>
+            <div class="flex items-end justify-between gap-xs">
+              <div class="min-w-0">
+                <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Teachers</h2>
+                <p class="font-body text-body-sm text-deep-indigo" data-design-text-token="body-sm">Schedule &amp; list</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface text-deep-indigo shrink-0 shadow-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Bottom Section: This Week's Materi -->
+      <section aria-label="This Week&#39;s Materi" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-deep-indigo" data-design-text-token="title-lg">
+            This Week&#39;s Materi
+          </h2>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <a href="#materi-detail" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex items-center gap-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARgFxzeeMeLUNphnY1TfbNp5AaNf_EQd2vaq64JP9nctP7LPlGwEnIz-o4lDja8enFifdI1x_zwc8tIdD7kZZiLCpgAc92mWafqdiXlTR1N9IcK4uX5vvAD5k3NPyycZGuU5R7lXKfo7w7zgonrXn3XNqB00dKiB52d37aGj_eWObRYBdQfZHRXWi-BXoz9nEFFquQKqUSsNQ2BOaiwXD0Omy4kNPksWhNLt6zwNhvidlcBNsMLnWR-s_pdWP5" alt="David and Goliath Bible story illustration" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">
+                David and Goliath
+              </h3>
+              <span class="inline-flex self-start rounded-full bg-soft-lavender text-light-primary px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                All Classes
+              </span>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Fixed 4-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface border-t border-light-outline shadow-[0_-4px_16px_rgba(35,31,82,0.04)] px-lg py-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#attendance" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#kids" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">diversity_3</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Kids</span>
+          </a>
+        </li>
+        <li>
+          <a href="#materi" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Materi</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

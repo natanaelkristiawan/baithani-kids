@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-28 flex flex-col gap-lg">
+
+      <!-- Contextual Header -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-icon -->
+          <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <h1 class="font-headline text-headline-lg text-deep-indigo" data-design-text-token="headline-lg">
+            Attendance
+          </h1>
+        </div>
+
+        <span class="inline-flex items-center rounded-full bg-soft-lavender text-deep-indigo px-md py-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+          Sun, 14 Dec
+        </span>
+      </header>
+
+      <!-- Class Filter Pill Row -->
+      <section aria-label="Filter by class">
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar py-xs" role="tablist" aria-label="Class filter">
+          <button type="button" role="tab" aria-selected="true" data-filter="All" class="filter-pill shrink-0 rounded-full bg-deep-indigo text-light-surface px-lg py-sm font-label text-label-lg transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Toddlers" class="filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-lg transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-lg">Toddlers</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Primary" class="filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-lg transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-lg">Primary</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Juniors" class="filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-lg transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-lg">Juniors</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search Bar -->
+      <section aria-label="Search kids">
+        <label class="relative flex items-center w-full">
+          <span class="material-symbols-outlined text-[20px] text-muted-slate absolute left-lg pointer-events-none" aria-hidden="true">search</span>
+          <input id="kid-search" type="search" placeholder="Search kid&#39;s name..." aria-label="Search kid&#39;s name" class="w-full rounded-full bg-soft-lavender border-0 pl-12 pr-lg py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate focus:ring-2 focus:ring-light-primary">
+        </label>
+      </section>
+
+      <!-- Kid List -->
+      <section aria-label="Kids check-in list">
+        <ul id="kid-list" class="flex flex-col gap-md">
+
+          <!-- Row 1: Amara Putri (Present) -->
+          <li data-class="Toddlers" data-name="amara putri">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1FMZk7TMgll1GnnwYHcra3p1_a0-5ce-hbu_Rw4y_CLRrf8LdBA6EZDBoP9agWvmLhstyJoUsUTUSnwtcYVHPHmK4q_huq-UijYPOtAHBQ5JhDZ1Cf0qPJDk__HXM5UBK3B7Kv8lt0U-cyoBjiGFQSXVlKHngFFgivTsLJEbaTaYG-5SQDdrxiu01VvgchLg7jirqQjI2HBlqYyw7NAxVWh7UAqgPGiikPTb02I7P9ysXlg" alt="Amara Putri" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Amara Putri</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Toddlers • 4 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="true" class="attendance-toggle shrink-0 rounded-full bg-pastel-mint text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Present ✓</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Row 2: Bima Pratama (Present) -->
+          <li data-class="Primary" data-name="bima pratama">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe2YMOl9UfaJ0o2mRt-aJQxREvNz_xaBcTPRJwi7jZEAIJfqE68d0KhXWSgDjFPYZCJUY6ocl4Fs53918jp7Nv1fo2NV1EdPR-nPL4cn0Y1P1bpQf6XAMCkpHRwk1Nx65gBzei_mwBrAfGAGaGKIeys17iykk0_DV0XBWi_ZmEd8hGE-UL03jJSrI5f4xnm2KuemZxuaTxko-Zu1UY66zgLtbzaY-0WH_tmIHLhcBaQPRQ" alt="Bima Pratama" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Bima Pratama</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Primary • 6 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="true" class="attendance-toggle shrink-0 rounded-full bg-pastel-mint text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Present ✓</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Row 3: Chloe Wijaya (Mark) -->
+          <li data-class="Primary" data-name="chloe wijaya">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNIvLPhjc1nvZu-YuqRHmX_aiw-9sRmoVO7KVFQ_RRc3CPUHwa2Agp71GLTrshjdpXpgzdg-ji8-xA9H95Z9MSdRH7rokv75OdRuawxqqR0-7cD1PH0D6tiItIawodDFIP7lhVdBM5_YYObMXrC8REGCRNR__qbBWn1bVoYtxuZF1pdfq0wjZj5aeTMNOaqQhL207yI8sulg4zvFqG7w7hDDbORnRaKAlBO8b7LiZWAxHreQ" alt="Chloe Wijaya" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Chloe Wijaya</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Primary • 8 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="false" class="attendance-toggle shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Mark</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Row 4: Daniel Santoso (Present) -->
+          <li data-class="Juniors" data-name="daniel santoso">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTYc9nzU3MoZA84R5SYgs00a-R9uaqWPepbJ1GcI1m9V5APhoztBcRzeirdau1AE3cUVIEUUVr9D8IfxZgTMIzy0-pSaLO2_fZT6j005muHeSZE6nbHui_MyYtLDyjpYbGCnDMywq2VBDDc-YByi1BVMel4dpSxwZZs4tOUFUrL5-2HbWBBTjexndqTBK7Vrd1A5Zkji9UUoyWBq5QuZWu8HlGvn-1Pi7tgpf_O_7b7d2XLxM" alt="Daniel Santoso" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Daniel Santoso</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Juniors • 10 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="true" class="attendance-toggle shrink-0 rounded-full bg-pastel-mint text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Present ✓</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Row 5: Elisa Kusuma (Present) -->
+          <li data-class="Toddlers" data-name="elisa kusuma">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt4qZzipGomGNlnB-ep9oqzlKAgBqfuErDe0vw7NX6M2gqwSd0q8AZqlkGbIpf5yAi8wOwPvXh7ZK0EH--xudjuqhEYAd0vYR0fcfH7lyHIpwmdRGW8KTkAbK1qrStEOUbV3knuTPU1QCyVzO3EidfISow6VKjVMWhSazAJjUguIJsjfs0s4yHNLTCcb7-gl9_3dGitAfzAUBenuj2YIbjOBzOvKcMp5H-6ULxbpqzVTHYzg" alt="Elisa Kusuma" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Elisa Kusuma</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Toddlers • 5 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="true" class="attendance-toggle shrink-0 rounded-full bg-pastel-mint text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Present ✓</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Row 6: Fajar Nugroho (Mark) -->
+          <li data-class="Primary" data-name="fajar nugroho">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmxOIGOkEiF4_6zqYeHqlxTdMc2qFH-Mv4rio8yH4uElRNQ9d7hk6HlmoexKl8T-aXSlc6ZGHw5OKuUFLaQRm82PqkzFVxNCIoDPbarO8FPyz0IDpvoU6ADTv1XlfFISi22IjchBAe3Yvfg_526d6EaC-9nN5SWcaQgk_Rt2PpiEE6vMPpa1LvWibPFS3ha-gXqt_f5daym9UKS054REthdlwlMfT3EfhFAGJAJKshg983Jg" alt="Fajar Nugroho" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Fajar Nugroho</h2>
+                  <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Primary • 7 yrs</p>
+                </div>
+              </div>
+              <button type="button" aria-pressed="false" class="attendance-toggle shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                <span data-design-text-token="label-lg">Mark</span>
+              </button>
+            </article>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky CTA -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface border-t border-light-outline px-xl py-lg shadow-[0_-4px_16px_rgba(35,31,82,0.04)]">
+      <!-- COMPONENT: button-primary -->
+      <button id="save-attendance-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-2xl py-md font-label text-label-lg transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span id="save-attendance-label" class="tabular-nums" data-design-text-token="label-lg">Save Attendance (24 Present)</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const baseOtherPresent = 20;
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const searchInput = document.getElementById('kid-search');
+      const kidRows = document.querySelectorAll('#kid-list > li');
+      const toggleButtons = document.querySelectorAll('.attendance-toggle');
+      const saveLabel = document.getElementById('save-attendance-label');
+      let activeClass = 'All';
+
+      function updateCount() {
+        let visibleChecked = 0;
+        toggleButtons.forEach((btn) => {
+          if (btn.getAttribute('aria-pressed') === 'true') {
+            visibleChecked += 1;
+          }
+        });
+        saveLabel.textContent = 'Save Attendance (' + (baseOtherPresent + visibleChecked) + ' Present)';
+      }
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        kidRows.forEach((row) => {
+          const matchesClass = activeClass === 'All' || row.dataset.class === activeClass;
+          const matchesSearch = !query || row.dataset.name.includes(query);
+          row.hidden = !(matchesClass && matchesSearch);
+        });
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeClass = pill.dataset.filter;
+          filterPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.setAttribute('aria-selected', String(isSelected));
+            p.classList.toggle('bg-deep-indigo', isSelected);
+            p.classList.toggle('text-light-surface', isSelected);
+            p.classList.toggle('bg-soft-lavender', !isSelected);
+            p.classList.toggle('text-deep-indigo', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isPresent = btn.getAttribute('aria-pressed') === 'true';
+          const nextState = !isPresent;
+          btn.setAttribute('aria-pressed', String(nextState));
+          btn.classList.toggle('bg-pastel-mint', nextState);
+          btn.classList.toggle('bg-soft-lavender', !nextState);
+          const span = btn.querySelector('span');
+          if (span) {
+            span.textContent = nextState ? 'Present ✓' : 'Mark';
+          }
+          updateCount();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

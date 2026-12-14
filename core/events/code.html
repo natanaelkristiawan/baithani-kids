@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-28 flex flex-col gap-xl">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-indigo" data-design-text-token="headline-lg">
+          Events
+        </h1>
+
+        <span class="inline-flex items-center rounded-full bg-soft-lavender text-deep-indigo px-md py-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+          Dec 2026
+        </span>
+      </header>
+
+      <!-- Featured Event Card -->
+      <section aria-label="Featured Upcoming Event">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-pastel-yellow p-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-md">
+            <span class="inline-flex items-center rounded-full bg-light-surface/80 text-deep-indigo px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">
+              NEXT EVENT
+            </span>
+            <span class="material-symbols-outlined text-[24px] text-deep-indigo" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">celebration</span>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-md bg-light-surface flex flex-col items-center justify-center shrink-0 shadow-sm">
+              <span class="font-label text-label-sm text-deep-indigo" data-design-text-token="label-sm">DEC</span>
+              <span class="font-headline text-title-lg text-deep-indigo tabular-nums" data-design-text-token="title-lg">21</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 class="font-headline text-title-lg text-deep-indigo" data-design-text-token="title-lg">
+                Christmas Kids Celebration
+              </h2>
+              <p class="font-body text-body-sm text-deep-indigo tabular-nums text-balance" data-design-text-token="body-sm">
+                Sun, 21 Dec • 09:00 AM • Main Hall
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-md">
+            <span class="inline-flex items-center rounded-full bg-light-surface/80 text-deep-indigo px-md py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              Ages 3–12 • Free Entry
+            </span>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#event-christmas" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-surface text-deep-indigo px-lg py-sm font-label text-label-lg shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+              <span data-design-text-token="label-lg">View Details →</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Upcoming Events List -->
+      <section aria-label="Upcoming Events" class="flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-deep-indigo" data-design-text-token="title-lg">
+          Upcoming Events
+        </h2>
+
+        <ul class="flex flex-col gap-md">
+
+          <!-- Event 1: Kids Choir Practice -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <a href="#event-choir" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-14 h-14 rounded-md bg-pastel-purple flex flex-col items-center justify-center shrink-0">
+                  <span class="font-label text-label-sm text-deep-indigo" data-design-text-token="label-sm">DEC</span>
+                  <span class="font-headline text-title-md text-deep-indigo tabular-nums" data-design-text-token="title-md">18</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">
+                    Kids Choir Rehearsal
+                  </h3>
+                  <p class="font-body text-body-sm text-muted-slate tabular-nums" data-design-text-token="body-sm">
+                    Thu • 04:00 PM • Music Room
+                  </p>
+                  <span class="inline-flex self-start rounded-full bg-pastel-mint text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Primary &amp; Juniors
+                  </span>
+                </div>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+              </span>
+            </a>
+          </li>
+
+          <!-- Event 2: New Year Blessing Sunday -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <a href="#event-new-year" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-14 h-14 rounded-md bg-pastel-mint flex flex-col items-center justify-center shrink-0">
+                  <span class="font-label text-label-sm text-deep-indigo" data-design-text-token="label-sm">JAN</span>
+                  <span class="font-headline text-title-md text-deep-indigo tabular-nums" data-design-text-token="title-md">4</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">
+                    New Year Blessing Sunday
+                  </h3>
+                  <p class="font-body text-body-sm text-muted-slate tabular-nums" data-design-text-token="body-sm">
+                    Sun • 09:00 AM • Kids Hall
+                  </p>
+                  <span class="inline-flex self-start rounded-full bg-soft-lavender text-light-primary px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    All Classes
+                  </span>
+                </div>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+              </span>
+            </a>
+          </li>
+
+          <!-- Event 3: Parents & Teachers Meetup -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <a href="#event-meetup" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-14 h-14 rounded-md bg-pastel-coral flex flex-col items-center justify-center shrink-0">
+                  <span class="font-label text-label-sm text-deep-indigo" data-design-text-token="label-sm">JAN</span>
+                  <span class="font-headline text-title-md text-deep-indigo tabular-nums" data-design-text-token="title-md">11</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">
+                    Parents &amp; Teachers Coffee
+                  </h3>
+                  <p class="font-body text-body-sm text-muted-slate tabular-nums" data-design-text-token="body-sm">
+                    Sun • 10:45 AM • Fellowship Lounge
+                  </p>
+                  <span class="inline-flex self-start rounded-full bg-pastel-coral text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Parents Welcome
+                  </span>
+                </div>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+              </span>
+            </a>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Fixed 3-Tab Bottom Navigation Bar (Guest Mode) -->
+    <nav aria-label="Guest Navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface border-t border-light-outline shadow-[0_-4px_16px_rgba(35,31,82,0.04)] px-xl py-sm">
+      <ul class="grid grid-cols-3 items-center">
+        <li>
+          <a href="../public-home/PublicHome.html" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#events" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Events</span>
+          </a>
+        </li>
+        <li>
+          <a href="../materi/Materi.html" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Materi</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

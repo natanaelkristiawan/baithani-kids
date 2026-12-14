@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachers — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-2xl flex flex-col gap-xl">
+
+      <!-- Contextual Header -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-icon -->
+          <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <h1 class="font-headline text-headline-lg text-deep-indigo" data-design-text-token="headline-lg">
+            Teachers
+          </h1>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add new teacher" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        </button>
+      </header>
+
+      <!-- This Sunday's Duty Card -->
+      <section aria-label="Teaching This Sunday">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-pastel-mint p-xl shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h2 class="font-headline text-title-lg text-deep-indigo" data-design-text-token="title-lg">
+              Teaching This Sunday
+            </h2>
+            <span class="inline-flex items-center rounded-full bg-light-surface/80 text-deep-indigo px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              14 Dec
+            </span>
+          </div>
+
+          <ul class="flex flex-col gap-sm">
+            <li class="flex items-center gap-md rounded-lg bg-light-surface/75 px-md py-sm">
+              <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-light-surface shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsSuTJLSeQLPX8lH9v1BlxnbSBHazxVur480ZkVHcaGAlnqMzHi7BseICDqT6yDIFRUpYkYIz3EGsvFIXgAxEUB8YEvkgafEF0CyVUauC4NCRaWqTLD6vlTeE1c50jw_YxaX0PtS_iCluEwaM1qfsOYDPDoJq-t_KDB2erBatqgeSEkgedTZSaHQ_saabxpfz2fLiula846uM8V3u7KHtbTop6QFkNw9VLDAq7vc0guDRcHLNnNCErPJE" alt="Kak Sarah" class="w-full h-full object-cover">
+              </div>
+              <p class="font-body text-body-md text-deep-indigo" data-design-text-token="body-md">
+                <span class="font-headline font-bold">Kak Sarah</span> – Toddlers
+              </p>
+            </li>
+
+            <li class="flex items-center gap-md rounded-lg bg-light-surface/75 px-md py-sm">
+              <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-light-surface shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLBq6taQXBUbXTu_IIweXYk9y8NUZOjWWXg-4Qz32X_HqZ8J1rwRccQJf6pcxwTxX_ZdBgqB0NnHk4Z9kky9FRyiqpLfVwrMvuk-a-Lp3q3cphPlAYpEyB1t62nfMy_jtkSVNsaWM4j7gETzGlxNc5BS5Wd4W1M7RAmLplSAw1w-B1zNphU-5EQgpbhdT82OthoBn-dGuVh5RkIs9vnXD2M6Xy5NdFsg8BEdXjetqeOf6GqRT8uVELYR4rJw" alt="Kak Daniel" class="w-full h-full object-cover">
+              </div>
+              <p class="font-body text-body-md text-deep-indigo" data-design-text-token="body-md">
+                <span class="font-headline font-bold">Kak Daniel</span> – Primary
+              </p>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- All Teachers Directory -->
+      <section aria-label="All Teachers" class="flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-deep-indigo" data-design-text-token="title-lg">
+          All Teachers
+        </h2>
+
+        <ul class="flex flex-col gap-md">
+
+          <!-- Teacher 1: Kak Sarah -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsSuTJLSeQLPX8lH9v1BlxnbSBHazxVur480ZkVHcaGAlnqMzHi7BseICDqT6yDIFRUpYkYIz3EGsvFIXgAxEUB8YEvkgafEF0CyVUauC4NCRaWqTLD6vlTeE1c50jw_YxaX0PtS_iCluEwaM1qfsOYDPDoJq-t_KDB2erBatqgeSEkgedTZSaHQ_saabxpfz2fLiula846uM8V3u7KHtbTop6QFkNw9VLDAq7vc0guDRcHLNnNCErPJE" alt="Kak Sarah" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Kak Sarah</h3>
+                  <span class="inline-flex self-start rounded-full bg-pastel-purple text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Toddlers
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="#whatsapp-sarah" aria-label="Message Kak Sarah on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                </a>
+                <a href="#call-sarah" aria-label="Call Kak Sarah" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Teacher 2: Kak Daniel -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLBq6taQXBUbXTu_IIweXYk9y8NUZOjWWXg-4Qz32X_HqZ8J1rwRccQJf6pcxwTxX_ZdBgqB0NnHk4Z9kky9FRyiqpLfVwrMvuk-a-Lp3q3cphPlAYpEyB1t62nfMy_jtkSVNsaWM4j7gETzGlxNc5BS5Wd4W1M7RAmLplSAw1w-B1zNphU-5EQgpbhdT82OthoBn-dGuVh5RkIs9vnXD2M6Xy5NdFsg8BEdXjetqeOf6GqRT8uVELYR4rJw" alt="Kak Daniel" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Kak Daniel</h3>
+                  <span class="inline-flex self-start rounded-full bg-pastel-coral text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Primary
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="#whatsapp-daniel" aria-label="Message Kak Daniel on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                </a>
+                <a href="#call-daniel" aria-label="Call Kak Daniel" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Teacher 3: Kak Rina -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwzPrHYfOrYkpmq_BbbNudDqlYdB-3W0ET71hPWxNdv2XtfKrc5jtm5X9iENFYjaNp1dgPrYUisllINBDWquB5Al3nhaYVoEygQMG7-Xf7AUY0zDZfTV3M7AdoOCWAHYSJH7u_O9pwU5Trdg_BDm3ZmtR6tnBadrrfWb4nO60lgYN5WnyAbGuOFNlo5z6Xu1xBJncn_m-VxlxtXd_jigoLdfmWpeqwZ14EDwc2C9NxTwTAFzjry16dVA" alt="Kak Rina" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Kak Rina</h3>
+                  <span class="inline-flex self-start rounded-full bg-pastel-purple text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Toddlers
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="#whatsapp-rina" aria-label="Message Kak Rina on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                </a>
+                <a href="#call-rina" aria-label="Call Kak Rina" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Teacher 4: Kak Kevin -->
+          <li>
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-md border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2mlmkn5LEDaMar3M3BBkljm_ydJcnUWDTIJU26n4dacOKrEOSzBQ7VoQuhGCCm25Hnc5ZScfgwR7yFbT7Nygli_a4UMvO0Gef8Z3LeQ7jCCZ1nQzfSSBHbI0iYjFCzy8JJq_8hAjqPlbk0Mus7YYd-lTpphwy6E8T5xnD2WWiFG_xqzObPeNODM5r1ukB3WOP3HZsPvV0pN0vsK83YBIEio40I6buFZ4UIl5CJFQgJA6jS-yHAKyBsLXe" alt="Kak Kevin" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Kak Kevin</h3>
+                  <span class="inline-flex self-start rounded-full bg-pastel-coral text-deep-indigo px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    Juniors
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="#whatsapp-kevin" aria-label="Message Kak Kevin on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                </a>
+                <a href="#call-kevin" aria-label="Call Kak Kevin" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

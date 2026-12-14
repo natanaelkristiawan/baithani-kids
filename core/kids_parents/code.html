@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids &amp; Parents — Sunday School App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lavender': '#F4F3FF',
+        'deep-indigo': '#231F52',
+        'muted-slate': '#6E6B8A',
+        'vibrant-purple': '#7B61FF',
+        'pastel-purple': '#A895FF',
+        'pastel-mint': '#7BE0AD',
+        'pastel-coral': '#FF9E9E',
+        'pastel-yellow': '#FFE07D',
+        'light-primary': '#6344F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4F3FF',
+        'light-on-primary-container': '#231F52',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#231F52',
+        'light-on-surface-variant': '#6E6B8A',
+        'light-surface-container-low': '#F4F3FF',
+        'light-surface-container': '#EBE8FF',
+        'light-outline': '#D8D4F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-deep-indigo font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-xl pt-2xl pb-28 flex flex-col gap-lg">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-lg text-deep-indigo" data-design-text-token="headline-lg">
+          Kids &amp; Parents
+        </h1>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add a new child" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        </button>
+      </header>
+
+      <!-- Search & Filter -->
+      <section aria-label="Search and filter directory" class="flex flex-col gap-md">
+        <label class="relative flex items-center w-full">
+          <span class="material-symbols-outlined text-[20px] text-muted-slate absolute left-lg pointer-events-none" aria-hidden="true">search</span>
+          <input id="directory-search" type="search" placeholder="Search kid or parent name..." aria-label="Search kid or parent name" class="w-full rounded-full bg-soft-lavender border-0 pl-12 pr-lg py-md font-body text-body-md text-deep-indigo placeholder:text-muted-slate focus:ring-2 focus:ring-light-primary">
+        </label>
+
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar py-xs" role="tablist" aria-label="Filter by class">
+          <button type="button" role="tab" aria-selected="true" data-filter="All" class="dir-filter-pill shrink-0 rounded-full bg-pastel-purple text-deep-indigo px-lg py-sm font-label text-label-sm transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-sm">All Classes</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Toddlers" class="dir-filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-sm transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-sm">Toddlers</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Primary" class="dir-filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-sm transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-sm">Primary</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Juniors" class="dir-filter-pill shrink-0 rounded-full bg-soft-lavender text-deep-indigo px-lg py-sm font-label text-label-sm transition-colors duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-sm">Juniors</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Directory List -->
+      <section aria-label="Kids and parents list">
+        <ul id="directory-list" class="flex flex-col gap-md">
+
+          <!-- Card 1: Leo Pratama -->
+          <li data-class="Primary" data-search="leo pratama budi pratama">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-lg border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe2YMOl9UfaJ0o2mRt-aJQxREvNz_xaBcTPRJwi7jZEAIJfqE68d0KhXWSgDjFPYZCJUY6ocl4Fs53918jp7Nv1fo2NV1EdPR-nPL4cn0Y1P1bpQf6XAMCkpHRwk1Nx65gBzei_mwBrAfGAGaGKIeys17iykk0_DV0XBWi_ZmEd8hGE-UL03jJSrI5f4xnm2KuemZxuaTxko-Zu1UY66zgLtbzaY-0WH_tmIHLhcBaQPRQ" alt="Leo Pratama" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Leo Pratama</h2>
+                    <span class="inline-flex self-start rounded-full bg-pastel-mint text-deep-indigo px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                      6 yrs • Primary
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="border-t border-light-outline">
+
+              <div class="flex items-center justify-between gap-md">
+                <p class="font-body text-body-sm text-muted-slate min-w-0" data-design-text-token="body-sm">
+                  Parent: <span class="text-deep-indigo font-semibold">Budi Pratama</span>
+                </p>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="#whatsapp-budi" aria-label="Message Budi Pratama on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </a>
+                  <a href="#call-budi" aria-label="Call Budi Pratama" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Card 2: Amara Putri -->
+          <li data-class="Toddlers" data-search="amara putri rina sari">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-lg border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1FMZk7TMgll1GnnwYHcra3p1_a0-5ce-hbu_Rw4y_CLRrf8LdBA6EZDBoP9agWvmLhstyJoUsUTUSnwtcYVHPHmK4q_huq-UijYPOtAHBQ5JhDZ1Cf0qPJDk__HXM5UBK3B7Kv8lt0U-cyoBjiGFQSXVlKHngFFgivTsLJEbaTaYG-5SQDdrxiu01VvgchLg7jirqQjI2HBlqYyw7NAxVWh7UAqgPGiikPTb02I7P9ysXlg" alt="Amara Putri" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Amara Putri</h2>
+                    <span class="inline-flex self-start rounded-full bg-pastel-mint text-deep-indigo px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                      4 yrs • Toddlers
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="border-t border-light-outline">
+
+              <div class="flex items-center justify-between gap-md">
+                <p class="font-body text-body-sm text-muted-slate min-w-0" data-design-text-token="body-sm">
+                  Parent: <span class="text-deep-indigo font-semibold">Rina Sari</span>
+                </p>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="#whatsapp-rina" aria-label="Message Rina Sari on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </a>
+                  <a href="#call-rina" aria-label="Call Rina Sari" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Card 3: Chloe Wijaya -->
+          <li data-class="Primary" data-search="chloe wijaya hendra wijaya">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-lg border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNIvLPhjc1nvZu-YuqRHmX_aiw-9sRmoVO7KVFQ_RRc3CPUHwa2Agp71GLTrshjdpXpgzdg-ji8-xA9H95Z9MSdRH7rokv75OdRuawxqqR0-7cD1PH0D6tiItIawodDFIP7lhVdBM5_YYObMXrC8REGCRNR__qbBWn1bVoYtxuZF1pdfq0wjZj5aeTMNOaqQhL207yI8sulg4zvFqG7w7hDDbORnRaKAlBO8b7LiZWAxHreQ" alt="Chloe Wijaya" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Chloe Wijaya</h2>
+                    <span class="inline-flex self-start rounded-full bg-pastel-mint text-deep-indigo px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                      8 yrs • Primary
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="border-t border-light-outline">
+
+              <div class="flex items-center justify-between gap-md">
+                <p class="font-body text-body-sm text-muted-slate min-w-0" data-design-text-token="body-sm">
+                  Parent: <span class="text-deep-indigo font-semibold">Hendra Wijaya</span>
+                </p>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="#whatsapp-hendra" aria-label="Message Hendra Wijaya on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </a>
+                  <a href="#call-hendra" aria-label="Call Hendra Wijaya" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Card 4: Elisa Kusuma -->
+          <li data-class="Toddlers" data-search="elisa kusuma meilani kusuma">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface p-lg border border-light-outline shadow-[0_4px_16px_rgba(35,31,82,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-soft-lavender shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt4qZzipGomGNlnB-ep9oqzlKAgBqfuErDe0vw7NX6M2gqwSd0q8AZqlkGbIpf5yAi8wOwPvXh7ZK0EH--xudjuqhEYAd0vYR0fcfH7lyHIpwmdRGW8KTkAbK1qrStEOUbV3knuTPU1QCyVzO3EidfISow6VKjVMWhSazAJjUguIJsjfs0s4yHNLTCcb7-gl9_3dGitAfzAUBenuj2YIbjOBzOvKcMp5H-6ULxbpqzVTHYzg" alt="Elisa Kusuma" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h2 class="font-headline text-title-md text-deep-indigo" data-design-text-token="title-md">Elisa Kusuma</h2>
+                    <span class="inline-flex self-start rounded-full bg-pastel-mint text-deep-indigo px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                      5 yrs • Toddlers
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="border-t border-light-outline">
+
+              <div class="flex items-center justify-between gap-md">
+                <p class="font-body text-body-sm text-muted-slate min-w-0" data-design-text-token="body-sm">
+                  Parent: <span class="text-deep-indigo font-semibold">Meilani Kusuma</span>
+                </p>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="#whatsapp-meilani" aria-label="Message Meilani Kusuma on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pastel-mint text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  </a>
+                  <a href="#call-meilani" aria-label="Call Meilani Kusuma" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-soft-lavender text-deep-indigo transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Fixed 4-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface border-t border-light-outline shadow-[0_-4px_16px_rgba(35,31,82,0.04)] px-lg py-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance/Attendance.html" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#kids" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">diversity_3</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Kids</span>
+          </a>
+        </li>
+        <li>
+          <a href="#materi" class="flex flex-col items-center justify-center gap-xs py-xs text-muted-slate">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Materi</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterPills = document.querySelectorAll('.dir-filter-pill');
+      const searchInput = document.getElementById('directory-search');
+      const rows = document.querySelectorAll('#directory-list > li');
+      let activeClass = 'All';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach((row) => {
+          const matchesClass = activeClass === 'All' || row.dataset.class === activeClass;
+          const matchesSearch = !query || row.dataset.search.includes(query);
+          row.hidden = !(matchesClass && matchesSearch);
+        });
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeClass = pill.dataset.filter;
+          filterPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.setAttribute('aria-selected', String(isSelected));
+            p.classList.toggle('bg-pastel-purple', isSelected);
+            p.classList.toggle('bg-soft-lavender', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>
