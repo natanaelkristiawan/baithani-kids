@@ -16,10 +16,10 @@ import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/components/site/bottom-nav";
 import { LessonArt } from "@/components/site/lesson-art";
 import { Screen } from "@/components/site/screen";
+import { SignOutDialog } from "@/components/site/sign-out-dialog";
 import { getDashboard, getLessons } from "@/lib/db";
 import { SERVICE_HEADER } from "@/lib/config";
 import { requireTeacher } from "@/lib/auth";
-import { signOutAction } from "@/lib/auth-actions";
 
 const menu = [
   {
@@ -94,17 +94,19 @@ export default async function DashboardPage() {
             >
               <Bell className="size-[22px]" aria-hidden="true" />
             </Button>
-            <form action={signOutAction}>
-              <Button
-                type="submit"
-                variant="ghost"
-                size="icon"
-                aria-label="Sign out"
-                className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
-              >
-                <LogOut className="size-[20px]" aria-hidden="true" />
-              </Button>
-            </form>
+            <SignOutDialog
+              trigger={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Sign out"
+                  className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
+                >
+                  <LogOut className="size-[20px]" aria-hidden="true" />
+                </Button>
+              }
+            />
           </div>
         </header>
 

@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/components/site/bottom-nav";
 import { Screen } from "@/components/site/screen";
+import { SignOutDialog } from "@/components/site/sign-out-dialog";
 import { requireParent } from "@/lib/auth";
-import { signOutAction } from "@/lib/auth-actions";
 import { getParentDashboard } from "@/lib/db";
 
 export default async function ParentProfilePage() {
@@ -107,16 +107,18 @@ export default async function ParentProfilePage() {
           )}
         </section>
 
-        <form action={signOutAction}>
-          <Button
-            type="submit"
-            variant="outline"
-            className="w-full rounded-full border-light-outline px-6 py-3 text-label-lg text-deep-indigo hover:bg-soft-lavender"
-          >
-            <LogOut className="size-[18px]" aria-hidden="true" />
-            Sign out
-          </Button>
-        </form>
+        <SignOutDialog
+          trigger={
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full rounded-full border-light-outline px-6 py-3 text-label-lg text-deep-indigo hover:bg-soft-lavender"
+            >
+              <LogOut className="size-[18px]" aria-hidden="true" />
+              Sign out
+            </Button>
+          }
+        />
       </main>
 
       <BottomNav variant="parent" active="profile" />
