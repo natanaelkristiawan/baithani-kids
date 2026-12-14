@@ -67,6 +67,9 @@ type EventRow = {
   when_label: string | null;
   tag: string | null;
   pastel: string | null;
+  description: string | null;
+  location: string | null;
+  time_label: string | null;
   is_featured: boolean;
 };
 
@@ -124,6 +127,9 @@ function mapEvent(row: EventRow): EventWithFlags {
     when: row.when_label ?? "",
     tag: row.tag ?? "",
     pastel: row.pastel ?? "",
+    description: row.description ?? undefined,
+    location: row.location ?? undefined,
+    timeLabel: row.time_label ?? undefined,
     isFeatured: row.is_featured,
   };
 }
@@ -251,6 +257,26 @@ export async function getEvents(): Promise<EventWithFlags[]> {
     ]);
   }
   return (data as unknown as EventRow[]).map(mapEvent);
+}
+
+export async function getEvent(id: string): Promise<EventWithFlags | undefined> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) {
+    const local = [fallbackFeaturedEvent, ...fallbackEvents].find(
+      (event) => event.id === id,
+    );
+    return fallback(
+      "getEvent",
+      error.message,
+      local && { ...local, isFeatured: local.id === fallbackFeaturedEvent.id },
+    );
+  }
+  return data ? mapEvent(data as unknown as EventRow) : undefined;
 }
 
 export async function getTeachers(): Promise<Teacher[]> {

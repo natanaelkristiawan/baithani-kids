@@ -79,12 +79,15 @@ export type Database = {
         Row: {
           created_at: string
           day: string | null
+          description: string | null
           id: string
           is_featured: boolean
+          location: string | null
           month: string | null
           pastel: string | null
           sort: number
           tag: string | null
+          time_label: string | null
           title: string
           when_label: string | null
         }
@@ -92,24 +95,30 @@ export type Database = {
         Insert: {
           created_at?: string
           day?: string | null
+          description?: string | null
           id?: string
           is_featured?: boolean
+          location?: string | null
           month?: string | null
           pastel?: string | null
           sort?: number
           tag?: string | null
+          time_label?: string | null
           title: string
           when_label?: string | null
         }
         Update: {
           created_at?: string
           day?: string | null
+          description?: string | null
           id?: string
           is_featured?: boolean
+          location?: string | null
           month?: string | null
           pastel?: string | null
           sort?: number
           tag?: string | null
+          time_label?: string | null
           title?: string
           when_label?: string | null
         }

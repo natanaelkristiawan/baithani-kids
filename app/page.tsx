@@ -75,7 +75,7 @@ export default async function PublicHomePage() {
           </div>
 
           <Link
-            href="/events"
+            href={`/events/${featuredEvent.id}`}
             className="flex w-full items-center justify-between gap-3 rounded-xl bg-pastel-yellow p-4 shadow-soft transition-transform active:scale-[0.98]"
           >
             <div className="flex min-w-0 items-center gap-3">

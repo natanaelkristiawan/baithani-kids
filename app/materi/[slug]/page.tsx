@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,13 +14,19 @@ import { Button } from "@/components/ui/button";
 import { LessonArt } from "@/components/site/lesson-art";
 import { Screen } from "@/components/site/screen";
 import { getLesson, getLessons } from "@/lib/db";
+import { getAuthContext } from "@/lib/auth";
 
 export default async function MateriDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ from?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, { from }] = await Promise.all([params, searchParams]);
+  const context = await getAuthContext();
+  if (!context && from !== "guest") redirect("/");
+  const fromQuery = from === "guest" ? "?from=guest" : "";
   const lesson = await getLesson(slug);
   if (!lesson) notFound();
 
@@ -36,7 +42,7 @@ export default async function MateriDetailPage({
             size="icon"
             className="size-11 shrink-0 rounded-full bg-soft-lavender text-deep-indigo hover:bg-soft-lavender/80"
           >
-            <Link href="/materi" aria-label="Back to Materi">
+            <Link href={`/materi${fromQuery}`} aria-label="Back to Materi">
               <ArrowLeft className="size-[22px]" aria-hidden="true" />
             </Link>
           </Button>
@@ -138,7 +144,7 @@ export default async function MateriDetailPage({
         <section aria-label="Related Materi" className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-title-lg text-deep-indigo">Related Materi</h2>
-            <Link href="/materi" className="text-label-lg text-light-primary">
+            <Link href={`/materi${fromQuery}`} className="text-label-lg text-light-primary">
               See all
             </Link>
           </div>
@@ -147,7 +153,7 @@ export default async function MateriDetailPage({
             {related.slice(0, 3).map((item) => (
               <Link
                 key={item.slug}
-                href={`/materi/${item.slug}`}
+                href={`/materi/${item.slug}${fromQuery}`}
                 className={`flex w-44 shrink-0 flex-col justify-between gap-3 rounded-xl p-3 shadow-soft transition-transform active:scale-95 ${item.pastel}`}
               >
                 <LessonArt

@@ -222,6 +222,9 @@ export type Event = {
   when: string;
   tag: string;
   pastel: string;
+  description?: string;
+  location?: string;
+  timeLabel?: string;
 };
 
 export const featuredEvent: Event = {
@@ -232,6 +235,10 @@ export const featuredEvent: Event = {
   when: "Sun, 21 Dec • 09:00 AM • Main Hall",
   tag: "Ages 3–12 • Free Entry",
   pastel: "bg-pastel-yellow",
+  description:
+    "A morning of songs, games, and the Christmas story for kids ages 3–12. Bring your friends and celebrate together.",
+  location: "Main Hall",
+  timeLabel: "09:00 AM",
 };
 
 export const events: Event[] = [
@@ -243,6 +250,10 @@ export const events: Event[] = [
     when: "Thu • 04:00 PM • Music Room",
     tag: "Primary & Juniors",
     pastel: "bg-pastel-purple",
+    description:
+      "Kids choir practice for the Christmas service, open to Primary and Juniors.",
+    location: "Music Room",
+    timeLabel: "04:00 PM",
   },
   {
     id: "new-year",
@@ -252,6 +263,9 @@ export const events: Event[] = [
     when: "Sun • 09:00 AM • Kids Hall",
     tag: "All Classes",
     pastel: "bg-pastel-mint",
+    description: "Start the year with a short blessing service for kids and parents.",
+    location: "Kids Hall",
+    timeLabel: "09:00 AM",
   },
   {
     id: "meetup",
@@ -261,6 +275,9 @@ export const events: Event[] = [
     when: "Sun • 10:45 AM • Fellowship Lounge",
     tag: "Parents Welcome",
     pastel: "bg-pastel-coral",
+    description: "Parents and teachers catch up over coffee while the kids play.",
+    location: "Fellowship Lounge",
+    timeLabel: "10:45 AM",
   },
 ];
 

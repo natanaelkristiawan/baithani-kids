@@ -56,8 +56,11 @@ export default async function EventsPage() {
               <Badge className="rounded-full bg-light-surface/80 px-3 py-1 text-label-sm text-deep-indigo tabular-nums">
                 {featuredEvent.tag}
               </Badge>
-              <Button className="rounded-full bg-light-surface px-4 py-2 text-label-lg text-deep-indigo shadow-soft hover:bg-light-surface/90">
-                View Details →
+              <Button
+                asChild
+                className="rounded-full bg-light-surface px-4 py-2 text-label-lg text-deep-indigo shadow-soft hover:bg-light-surface/90"
+              >
+                <Link href={`/events/${featuredEvent.id}`}>View Details →</Link>
               </Button>
             </div>
           </article>
@@ -70,7 +73,7 @@ export default async function EventsPage() {
             {events.map((event) => (
               <li key={event.id}>
                 <Link
-                  href="/events"
+                  href={`/events/${event.id}`}
                   className="flex w-full items-center justify-between gap-3 rounded-xl border border-light-outline bg-light-surface p-3 shadow-soft transition-transform active:scale-[0.98]"
                 >
                   <div className="flex min-w-0 items-center gap-3">

@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { BookOpenText, FileText, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/components/site/bottom-nav";
 import { Screen } from "@/components/site/screen";
 import { getLessons } from "@/lib/db";
+import { getAuthContext } from "@/lib/auth";
 
 export default async function MateriPage({
   searchParams,
@@ -12,8 +14,11 @@ export default async function MateriPage({
   searchParams: Promise<{ from?: string }>;
 }) {
   const { from } = await searchParams;
-  const guest = from === "guest";
-  const allLessons = await getLessons();
+  const fromQuery = from === "guest" ? "?from=guest" : "";
+  const [context, allLessons] = await Promise.all([getAuthContext(), getLessons()]);
+  if (!context && from !== "guest") redirect("/");
+  const role = context?.role;
+  const navVariant = role === "teacher" ? "teacher" : role === "parent" ? "parent" : "guest";
   const featuredLesson =
     allLessons.find((lesson) => lesson.isFeatured) ?? allLessons[0];
   const lessons = allLessons.filter((lesson) => lesson.slug !== featuredLesson.slug);
@@ -24,15 +29,17 @@ export default async function MateriPage({
         <header className="flex items-center justify-between gap-3">
           <h1 className="text-headline-lg text-deep-indigo">Materi &amp; Lessons</h1>
 
-          <Button
-            asChild
-            size="icon"
-            className="size-11 shrink-0 rounded-full bg-light-primary text-light-on-primary shadow-soft hover:bg-light-primary/90"
-          >
-            <Link href="/materi/new" aria-label="Add new lesson material">
-              <Plus className="size-6" aria-hidden="true" />
-            </Link>
-          </Button>
+          {role === "teacher" ? (
+            <Button
+              asChild
+              size="icon"
+              className="size-11 shrink-0 rounded-full bg-light-primary text-light-on-primary shadow-soft hover:bg-light-primary/90"
+            >
+              <Link href="/materi/new" aria-label="Add new lesson material">
+                <Plus className="size-6" aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : null}
         </header>
 
         <section aria-label="Featured Sunday Lesson">
@@ -58,7 +65,7 @@ export default async function MateriPage({
                 asChild
                 className="rounded-full bg-light-surface px-5 py-2 text-label-lg text-deep-indigo shadow-soft hover:bg-light-surface/90"
               >
-                <Link href={`/materi/${featuredLesson.slug}`}>Open Materi →</Link>
+                <Link href={`/materi/${featuredLesson.slug}${fromQuery}`}>Open Materi →</Link>
               </Button>
             </div>
           </article>
@@ -71,7 +78,7 @@ export default async function MateriPage({
             {lessons.map((lesson) => (
               <li key={lesson.slug}>
                 <Link
-                  href={`/materi/${lesson.slug}`}
+                  href={`/materi/${lesson.slug}${fromQuery}`}
                   className="flex w-full items-center justify-between gap-3 rounded-xl border border-light-outline bg-light-surface p-3 shadow-soft transition-transform active:scale-[0.98]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -105,7 +112,7 @@ export default async function MateriPage({
         </section>
       </main>
 
-      <BottomNav variant={guest ? "guest" : "teacher"} active="materi" />
+      <BottomNav variant={navVariant} active="materi" />
     </Screen>
   );
 }
