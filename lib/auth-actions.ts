@@ -57,11 +57,12 @@ export async function signUpAction(
   if (!email.includes("@")) return { error: "Enter a valid email address." };
   if (password.length < 6) return { error: "Use at least 6 characters for the password." };
 
+  const activationEnabled = process.env.EMAIL_ACTIVATION_ENABLED === "true";
   const admin = createAdminClient();
   const { data: created, error } = await admin.auth.admin.createUser({
     email,
     password,
-    email_confirm: false,
+    email_confirm: !activationEnabled,
     user_metadata: { name, role, class: className },
   });
   if (error || !created.user) {
@@ -103,6 +104,21 @@ export async function signUpAction(
       await admin.auth.admin.deleteUser(userId);
       return { error: "Could not save the teacher profile. Please try again." };
     }
+  }
+
+  if (!activationEnabled) {
+    const supabase = await createClient();
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if (signInError) {
+      return {
+        error:
+          "Account created, but sign-in failed. Please sign in manually.",
+      };
+    }
+    redirect(role === "parent" ? "/parent" : "/dashboard");
   }
 
   const { data: activation, error: tokenError } = await admin

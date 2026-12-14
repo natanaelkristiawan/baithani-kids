@@ -43,9 +43,10 @@ Next.js App Router + TypeScript + Tailwind + shadcn/ui + Supabase. Nothing else 
 Data lives in the hosted project (`pyjacuxihfvcocnurcuv`). `lib/data.ts` is only a read fallback when a query fails; fix the schema instead of relying on it.
 
 - Auth: Supabase email/password. `parents.user_id` and `teachers.user_id` point at `auth.users`; the role comes from which row exists.
-- Sign-up creates the user via the admin client (unconfirmed), stores a single-use link in `account_activations`, and sends it with Resend (`lib/email.ts`). `/activate/[token]` confirms the user, then `/sign-in` shows the success notice.
-- `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SMTP`, and `lib/email.ts` are server-only. Never import them from a client component.
-- RLS enabled on every table and scoped by role: teachers read all kids/attendance, parents read their own kids, lessons/events stay public. New accounts must confirm their email before signing in.
+- Sign-up creates the user via the admin client. With `EMAIL_ACTIVATION_ENABLED=true` the account stays unconfirmed, a single-use link lands in `account_activations`, Resend sends it, and `/activate/[token]` confirms before `/sign-in`. With the flag false/unset the account is confirmed immediately and the user is signed in on sign-up.
+- `SUPABASE_SERVICE_ROLE_KEY` and the Resend key (`RESEND_API_KEY`, or `NEXT_PUBLIC_SMTP` as configured on Vercel) are server-only; `lib/email.ts` and `lib/supabase/admin.ts` import `server-only` to enforce it.
+- Vercel env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SMTP`, `EMAIL_ACTIVATION_ENABLED`. `NEXT_PRIVATE_TOKEN_DEPLOY` is only for applying migrations, not runtime.
+- RLS enabled on every table and scoped by role: teachers read all kids/attendance, parents read their own kids, lessons/events stay public.
 - Schema and seed live in `supabase/migrations/` and are applied. Add new changes as new migration files, never edit an applied one.
 - Teachers and parents are separate roles in the same app — scope policies to the signed-in user and never use `using (true)` for user data.
 - Schema changes go in migration files under `supabase/migrations`, not the dashboard. Migrations are append-only.

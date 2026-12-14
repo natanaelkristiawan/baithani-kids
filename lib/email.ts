@@ -1,8 +1,8 @@
+import "server-only";
 import { Resend } from "resend";
 
-// shortcut: NEXT_PUBLIC_SMTP holds the Resend key in this project; rename it to
-// RESEND_API_KEY (server-only) before this repo is shared outside the team.
-const apiKey = process.env.NEXT_PUBLIC_SMTP;
+// Vercel stores the Resend key as NEXT_PUBLIC_SMTP. RESEND_API_KEY wins if set.
+const apiKey = process.env.RESEND_API_KEY ?? process.env.NEXT_PUBLIC_SMTP;
 const from = process.env.RESEND_FROM ?? "Sunday School <onboarding@resend.dev>";
 
 function template(name: string, role: "teacher" | "parent", url: string) {
